@@ -1,0 +1,9 @@
+{
+	"id": "cardinal-writer",
+	"name": "Cardinal Writer",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "卡片式结构写作插件，将线性文本拆解为可复用、可关联、可重组的语义化卡片单元",
+	"author": "Cardinal Writer",
+	"isDesktopOnly": false
+}

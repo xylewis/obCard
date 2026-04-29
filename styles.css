@@ -1,0 +1,677 @@
+/*
+
+Cardinal Writer - Obsidian 卡片式写作插件样式
+
+*/
+
+/* ========== 卡片容器 ========== */
+
+.cardinal-card-container {
+	margin: 8px 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-primary);
+	transition: box-shadow 0.15s ease, border-color 0.15s ease;
+	overflow: hidden;
+}
+
+.cardinal-card-container:hover {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ========== 卡片选中状态 ========== */
+
+.cardinal-card-selected {
+	border-color: var(--interactive-accent);
+	box-shadow: 0 0 0 2px var(--interactive-accent-hover);
+	background: var(--background-primary-alt);
+}
+
+/* ========== 卡片头部 ========== */
+
+.cardinal-card-header {
+	display: flex;
+	align-items: center;
+	padding: 6px 10px;
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+	gap: 8px;
+	user-select: none;
+}
+
+.cardinal-card-title {
+	flex: 1;
+	font-size: var(--font-ui-small);
+	font-weight: 600;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.cardinal-card-title:hover {
+	color: var(--interactive-accent);
+}
+
+/* ========== 拖拽手柄 ========== */
+
+.cardinal-drag-handle {
+	cursor: grab;
+	color: var(--text-muted);
+	font-size: 16px;
+	line-height: 1;
+	padding: 0 4px;
+	opacity: 0.5;
+	transition: opacity 0.15s ease;
+}
+
+.cardinal-drag-handle:hover {
+	opacity: 1;
+}
+
+.cardinal-drag-handle:active {
+	cursor: grabbing;
+}
+
+/* ========== 卡片操作按钮 ========== */
+
+.cardinal-card-actions {
+	display: flex;
+	gap: 2px;
+	opacity: 0.4;
+	transition: opacity 0.15s ease;
+}
+
+.cardinal-card-container:hover .cardinal-card-actions {
+	opacity: 1;
+}
+
+.cardinal-card-actions .clickable-icon {
+	padding: 2px;
+	width: 24px;
+	height: 24px;
+	cursor: pointer;
+}
+
+.cardinal-card-actions .clickable-icon:hover {
+	background: var(--background-modifier-hover);
+	border-radius: 4px;
+}
+
+/* ========== 卡片内容区域 ========== */
+
+.cardinal-card-content {
+	padding: 10px;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	line-height: 1.6;
+}
+
+/* ========== 样式变体 ========== */
+
+/* 紧凑模式 */
+.cardinal-card-compact .cardinal-card-header {
+	padding: 4px 8px;
+}
+
+.cardinal-card-compact .cardinal-card-content {
+	padding: 6px 8px;
+	font-size: var(--font-smaller);
+}
+
+/* 极简模式 */
+.cardinal-card-minimal {
+	border: none;
+	border-radius: 0;
+	border-bottom: 1px solid var(--background-modifier-border);
+	margin: 0;
+}
+
+.cardinal-card-minimal .cardinal-card-header {
+	background: transparent;
+	border-bottom: none;
+	padding: 4px 0;
+}
+
+.cardinal-card-minimal .cardinal-card-actions {
+	opacity: 0;
+}
+
+.cardinal-card-minimal:hover .cardinal-card-actions {
+	opacity: 0.6;
+}
+
+/* ========== CodeMirror 装饰器 ========== */
+
+/* 卡片标记行 - Live Preview 模式下 */
+.cm-line.cardinal-card-header-line {
+	background: var(--background-secondary);
+	border-top: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--interactive-accent);
+	padding-left: 4px;
+}
+
+.cm-line.cardinal-card-footer-line {
+	background: var(--background-secondary);
+	border-bottom: 1px solid var(--background-modifier-border);
+	border-left: 3px solid var(--interactive-accent);
+	padding-left: 4px;
+}
+
+.cm-line.cardinal-card-line {
+	border-left: 3px solid var(--background-modifier-border);
+	padding-left: 4px;
+}
+
+/* ========== 卡片标记文本隐藏 ========== */
+
+/* 在阅读模式中隐藏卡片标记 */
+.markdown-reading-view .cm-line:has(> .cardinal-card-line) {
+	/* 默认隐藏标记 */
+}
+
+/* ========== 响应式 ========== */
+
+@media (max-width: 768px) {
+	.cardinal-card-container {
+		margin: 4px 0;
+		border-radius: 4px;
+	}
+
+	.cardinal-card-header {
+		padding: 4px 6px;
+		flex-wrap: wrap;
+	}
+
+	.cardinal-card-actions {
+		opacity: 0.6;
+	}
+}
+
+/* ========== 设置页增强 ========== */
+
+.cardinal-writer-setting-h3 {
+	margin-top: 24px;
+	margin-bottom: 12px;
+	padding-bottom: 4px;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* ========== 动画 ========== */
+
+@keyframes cardinal-card-enter {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.cardinal-card-container {
+	animation: cardinal-card-enter 0.2s ease-out;
+}
+
+/* ====================================================================
+ * 卡片管理器弹窗
+ * ==================================================================== */
+
+.cardinal-manager-modal .modal-content {
+	padding: 0 16px 16px;
+}
+
+/* ---- 顶部栏 ---- */
+.cardinal-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--background-modifier-border);
+	margin-bottom: 12px;
+}
+
+.cardinal-stats {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	font-weight: 500;
+}
+
+/* ---- 卡片列表 ---- */
+.cardinal-card-list {
+	max-height: 400px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.cardinal-empty-state {
+	text-align: center;
+	color: var(--text-muted);
+	padding: 40px 20px;
+}
+
+/* ---- 卡片条目 ---- */
+.cardinal-card-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	background: var(--background-primary);
+	transition: border-color 0.15s;
+}
+
+.cardinal-card-item:hover {
+	border-color: var(--interactive-accent);
+}
+
+.cardinal-card-index {
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.cardinal-card-item-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.cardinal-card-item-title-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.cardinal-card-title-input {
+	flex: 1;
+	border: none;
+	background: transparent;
+	font-size: var(--font-ui-medium);
+	font-weight: 600;
+	color: var(--text-normal);
+	padding: 2px 4px;
+	border-radius: 3px;
+	width: 100%;
+}
+
+.cardinal-card-title-input:focus {
+	background: var(--background-modifier-form-field);
+	border: 1px solid var(--interactive-accent);
+	outline: none;
+}
+
+/* ---- 类型标签 ---- */
+.cardinal-type-badge {
+	font-size: 10px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-weight: 500;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.cardinal-type-default {
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.cardinal-type-heading {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.cardinal-type-list {
+	background: var(--tag-background);
+	color: var(--tag-color);
+}
+
+.cardinal-type-code {
+	background: var(--code-background);
+	color: var(--code-normal);
+}
+
+.cardinal-type-quote {
+	background: var(--blockquote-background);
+	color: var(--text-muted);
+}
+
+/* ---- 预览 ---- */
+.cardinal-card-preview {
+	font-size: var(--font-smaller);
+	color: var(--text-faint);
+	line-height: 1.5;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* ---- 操作按钮行 ---- */
+.cardinal-card-actions-row {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+.cardinal-action-divider {
+	width: 1px;
+	height: 20px;
+	background: var(--background-modifier-border);
+	margin: 0 4px;
+}
+
+/* ---- 通用按钮 ---- */
+.cardinal-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	font-size: var(--font-ui-smaller);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 4px;
+	background: var(--background-secondary-alt);
+	color: var(--text-normal);
+	cursor: pointer;
+	transition: background 0.15s;
+}
+
+.cardinal-btn:hover {
+	background: var(--background-modifier-hover);
+}
+
+.cardinal-btn:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.cardinal-btn-primary {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-color: var(--interactive-accent);
+}
+
+.cardinal-btn-primary:hover {
+	background: var(--interactive-accent-hover);
+}
+
+.cardinal-btn-icon {
+	padding: 4px 6px;
+	border: none;
+	background: transparent;
+}
+
+.cardinal-btn-icon:hover {
+	background: var(--background-modifier-hover);
+}
+
+.cardinal-btn-danger:hover {
+	color: var(--text-error);
+}
+
+/* ---- 底部操作栏 ---- */
+.cardinal-modal-footer {
+	display: flex;
+	gap: 8px;
+	padding: 16px 0 0;
+	margin-top: 12px;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+/* ====================================================================
+ * 卡片侧边栏
+ * ==================================================================== */
+
+.cardinal-sidebar {
+	padding: 8px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* ---- 加载态 ---- */
+.cardinal-sidebar-loading {
+	padding: 20px;
+	text-align: center;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+/* ---- 搜索栏 ---- */
+.cardinal-sidebar-search {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 8px;
+	background: var(--background-secondary);
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 5px;
+}
+
+.cardinal-sidebar-search-icon {
+	color: var(--text-muted);
+	flex-shrink: 0;
+	display: flex;
+}
+
+.cardinal-sidebar-search-input {
+	flex: 1;
+	border: none;
+	background: transparent;
+	font-size: var(--font-ui-small);
+	color: var(--text-normal);
+	outline: none;
+	width: 100%;
+}
+
+.cardinal-sidebar-search-input::placeholder {
+	color: var(--text-faint);
+}
+
+/* ---- 统计 ---- */
+.cardinal-sidebar-stats {
+	font-size: 11px;
+	color: var(--text-faint);
+	padding: 0 4px;
+}
+
+/* ---- 空态 ---- */
+.cardinal-sidebar-empty {
+	padding: 30px 12px;
+	text-align: center;
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+/* ---- 卡片列表 ---- */
+.cardinal-sidebar-list {
+	flex: 1;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+/* ---- 笔记分组 ---- */
+.cardinal-sidebar-group {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.cardinal-sidebar-note-header {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+	background: var(--background-secondary);
+	cursor: pointer;
+	transition: background 0.1s;
+	user-select: none;
+}
+
+.cardinal-sidebar-note-header:hover {
+	background: var(--background-modifier-hover);
+}
+
+.cardinal-sidebar-note-icon {
+	color: var(--text-muted);
+	flex-shrink: 0;
+	display: flex;
+}
+
+.cardinal-sidebar-note-name {
+	flex: 1;
+	font-size: var(--font-ui-small);
+	font-weight: 600;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cardinal-sidebar-card-count {
+	font-size: 10px;
+	padding: 1px 6px;
+	border-radius: 8px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	font-weight: 600;
+	flex-shrink: 0;
+}
+
+.cardinal-sidebar-cards {
+	display: flex;
+	flex-direction: column;
+}
+
+/* ---- 卡片条目 ---- */
+.cardinal-sidebar-card-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 6px 8px 6px 12px;
+	cursor: pointer;
+	transition: background 0.1s;
+	border-bottom: 1px solid var(--background-modifier-border);
+	user-select: none;
+}
+
+.cardinal-sidebar-card-item:last-child {
+	border-bottom: none;
+}
+
+.cardinal-sidebar-card-item:hover {
+	background: var(--background-primary-alt);
+}
+
+.cardinal-sidebar-card-dragging {
+	opacity: 0.5;
+	background: var(--interactive-accent-hover);
+}
+
+.cardinal-sidebar-drag-handle {
+	color: var(--text-faint);
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	opacity: 0;
+	transition: opacity 0.1s;
+	cursor: grab;
+	padding-top: 1px;
+}
+
+.cardinal-sidebar-card-item:hover .cardinal-sidebar-drag-handle {
+	opacity: 0.6;
+}
+
+.cardinal-sidebar-drag-handle:hover {
+	opacity: 1 !important;
+	color: var(--interactive-accent);
+}
+
+.cardinal-sidebar-card-index {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--background-modifier-border);
+	color: var(--text-muted);
+	border-radius: 3px;
+	font-size: 10px;
+	font-weight: 600;
+	margin-top: 1px;
+}
+
+.cardinal-sidebar-card-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.cardinal-sidebar-card-title-row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-bottom: 1px;
+}
+
+.cardinal-sidebar-card-title {
+	flex: 1;
+	font-size: var(--font-ui-small);
+	font-weight: 500;
+	color: var(--text-normal);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cardinal-sidebar-type-badge {
+	font-size: 9px;
+	padding: 0 4px;
+	border-radius: 3px;
+	font-weight: 500;
+	flex-shrink: 0;
+	line-height: 1.5;
+}
+
+.cardinal-sidebar-card-preview {
+	font-size: 10px;
+	color: var(--text-faint);
+	line-height: 1.4;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* ---- 拖拽镜像 ---- */
+.cardinal-drag-image {
+	position: absolute;
+	top: -9999px;
+	padding: 4px 12px;
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+	border-radius: 4px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+	pointer-events: none;
+}

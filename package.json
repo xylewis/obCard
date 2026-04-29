@@ -1,0 +1,24 @@
+{
+	"name": "obsidian-cardinal-writer",
+	"version": "1.0.0",
+	"description": "Obsidian 卡片式写作插件 - 将线性文本拆解为语义化卡片单元",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+		"lint": "eslint src --ext .ts",
+		"lint:fix": "eslint src --ext .ts --fix"
+	},
+	"keywords": ["obsidian", "plugin", "cards", "writing"],
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^16.11.6",
+		"@typescript-eslint/eslint-plugin": "^5.2.0",
+		"@typescript-eslint/parser": "^5.2.0",
+		"builtin-modules": "^3.2.0",
+		"esbuild": "^0.17.0",
+		"obsidian": "latest",
+		"tslib": "^2.3.1",
+		"typescript": "^4.7.4"
+	}
+}
